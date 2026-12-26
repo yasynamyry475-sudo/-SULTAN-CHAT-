@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SULTAN CHAT</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090909;color:#f5f5f5;
+ font-family:Tahoma,Arial,sans-serif;
+ min-height:100vh
+}
+header{
+ display:flex;align-items:center;gap:12px;
+ padding:18px;border-bottom:1px solid #3b2d12;
+ background:#101010;position:sticky;top:0
+}
+.logo{
+ width:53px;height:53px;border:2px solid #d6aa45;
+ border-radius:16px;display:flex;align-items:center;
+ justify-content:center;color:#f3c65e;
+ font-size:21px;font-weight:bold;
+ box-shadow:0 0 15px #d6aa4533
+}
+h1{font-size:19px;color:#f3c65e;margin:0}
+header p{font-size:11px;color:#aaa;margin:5px 0 0}
+main{max-width:750px;margin:auto;padding:20px}
+.welcome{text-align:center;margin:38px 0 25px}
+.crown{font-size:45px}
+.welcome h2{color:#f3c65e;font-size:25px}
+.welcome p{color:#aaa;font-size:13px;line-height:2}
+.buttons{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:10px;margin:22px 0
+}
+.quick{
+ background:#151515;border:1px solid #453619;
+ color:#f3c65e;padding:15px;border-radius:13px;
+ cursor:pointer;font-size:13px
+}
+.quick:active{background:#30230c}
+#chat{
+ display:flex;flex-direction:column;gap:12px;
+ padding-bottom:15px
+}
+.msg{
+ max-width:90%;padding:13px 15px;
+ border-radius:14px;font-size:14px;line-height:2;
+ white-space:pre-wrap
+}
+.bot{background:#191919;border:1px solid #453619;align-self:flex-start}
+.user{background:#493716;align-self:flex-end}
+.sender{font-size:10px;color:#e8bd59;margin-bottom:4px}
+.inputbox{
+ display:flex;gap:8px;position:sticky;bottom:0;
+ background:#090909;padding:12px 0
+}
+input{
+ flex:1;min-width:0;background:#171717;
+ border:1px solid #59451f;border-radius:13px;
+ padding:14px;color:white;font-size:14px;outline:none
+}
+button.send{
+ background:#d5a83e;color:#111;border:0;
+ border-radius:12px;padding:0 20px;
+ font-weight:bold;cursor:pointer
+}
+footer{text-align:center;color:#777;font-size:11px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">♛ SC</div>
+ <div>
+  <h1>SULTAN CHAT</h1>
+  <p>دستیار هوشمند اختصاصی سلطان</p>
+ </div>
+</header>
+
+<main>
+ <section class="welcome">
+  <div class="crown">👑</div>
+  <h2>به سلطان چت خوش آمدی</h2>
+  <p>اینجا مرکز گفت‌وگو، ترجمه، نوشتن و خلاقیت توست.<br>
+  هر سؤالی داری بنویس!</p>
+ </section>
+
+ <div class="buttons">
+  <button class="quick" onclick="ask('برایم یک متن زیبا بنویس')">✍️ نویسندگی</button>
+  <button class="quick" onclick="ask('این جمله را به انگلیسی ترجمه کن: سلام')">🌍 ترجمه</button>
+  <button class="quick" onclick="ask('یک ایده خلاقانه بده')">💡 ایده‌پردازی</button>
+  <button class="quick" onclick="ask('یک شعر غمگین بنویس')">🎵 شعر و آهنگ</button>
+ </div>
+
+ <div id="chat">
+  <div class="msg bot">
+   <div class="sender">SULTAN AI</div>
+   سلام! 👑 من سلطان چت هستم. چطور کمکت کنم؟
+  </div>
+ </div>
+
+ <div class="inputbox">
+  <input id="message" placeholder="پیامت را بنویس..." onkeydown="if(event.key==='Enter')send()">
+  <button class="send" onclick="send()">ارسال</button>
+ </div>
+</main>
+
+<footer>© 2026 SULTAN CHAT | ساخته‌شده با 👑</footer>
+
+<script>
+const chat=document.getElementById('chat');
+const input=document.getElementById('message');
+
+function addMessage(text,type){
+ const div=document.createElement('div');
+ div.className='msg '+type;
+ const sender=document.createElement('div');
+ sender.className='sender';
+ sender.textContent=type==='user'?'شما':'SULTAN AI';
+ const content=document.createElement('div');
+ content.textContent=text;
+ div.append(sender,content);
+ chat.appendChild(div);
+ div.scrollIntoView({behavior:'smooth',block:'end'});
+}
+
+function ask(text){
+ input.value=text;
+ send();
+}
+
+function send(){
+ const text=input.value.trim();
+ if(!text)return;
+ addMessage(text,'user');
+ input.value='';
+ setTimeout(()=>{
+  addMessage('پیامت دریافت شد! 👑\nاین نسخه فعلاً نمایشی است. برای پاسخ‌گویی واقعی هوش مصنوعی باید به یک سرویس هوش مصنوعی متصل شویم.','bot');
+ },500);
+}
+</script>
+</body>
+</html>
